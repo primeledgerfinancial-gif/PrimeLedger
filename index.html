@@ -1237,6 +1237,18 @@
       });
     });
   </script>
+<script>
+function copyEmail(el, event) {
+  if (event) event.preventDefault();
+  navigator.clipboard.writeText("primeledgerfinancial@gmail.com").then(function() {
+    var originalText = el.innerText;
+    el.innerText = "Copied: primeledgerfinancial@gmail.com ✓";
+    setTimeout(function() {
+      el.innerText = originalText;
+    }, 2500);
+  });
+}
+</script>
 
 </body>
 </html>
