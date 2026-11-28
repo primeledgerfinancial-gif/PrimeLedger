@@ -559,13 +559,18 @@
     }
     footer a:hover{color:#fff}
     .footer-links{display:flex;gap:17px;flex-wrap:wrap}
-    .legal{
+        .legal{
+      display:none;
       border-top:1px solid rgba(255,255,255,.08);
       margin-top:20px;
       padding-top:20px;
       font-size:.73rem;
       color:rgba(255,255,255,.5);
     }
+    .legal.open{
+      display:block;
+    }
+
 
     @media(max-width:1050px){
       .nav-links{gap:15px}
@@ -1194,13 +1199,13 @@
       <div class="footer-grid">
         <div>© 2026 PrimeLedger Financial. All rights reserved.</div>
         <div class="footer-links">
-          <a href="#privacy">Privacy</a>
-          <a href="#popia">POPIA</a>
-          <a href="#terms">Terms</a>
+          <a href="#privacy" onclick="toggleLegal('privacy', event)">Privacy</a>
+          <a href="#popia" onclick="toggleLegal('popia', event)">POPIA</a>
+          <a href="#terms" onclick="toggleLegal('terms', event)">Terms</a>
         </div>
       </div>
 
-     <div class="legal" id="privacy">
+      <div class="legal" id="privacy">
         <strong>Privacy &amp; POPIA Notice:</strong>
         PrimeLedger Financial processes personal information strictly in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA) and our PAIA Section 51 &amp; POPIA Information Manual.
         Accounting firm engagements are governed by executed Mutual NDAs and POPIA Operator Data Processing Schedules.
@@ -1216,7 +1221,7 @@
         Website content is provided for general information about PrimeLedger Financial's bookkeeping and accounting support services (non-tax / non-audit).
         A client or partner relationship commences upon execution of a formal Partner Service Agreement.
       </div>
-
+    </div>
   </footer>
 
   <script>
@@ -1236,19 +1241,29 @@
         menuToggle.setAttribute('aria-label', 'Open navigation menu');
       });
     });
-  </script>
-<script>
-function copyEmail(el, event) {
-  if (event) event.preventDefault();
-  navigator.clipboard.writeText("primeledgerfinancial@gmail.com").then(function() {
-    var originalText = el.innerText;
-    el.innerText = "Copied: primeledgerfinancial@gmail.com ✓";
-    setTimeout(function() {
-      el.innerText = originalText;
-    }, 2500);
-  });
-}
-</script>
 
+    function copyEmail(el, event) {
+      if (event) event.preventDefault();
+      navigator.clipboard.writeText("primeledgerfinancial@gmail.com").then(function() {
+        var originalText = el.innerText;
+        el.innerText = "Copied: primeledgerfinancial@gmail.com ✓";
+        setTimeout(function() {
+          el.innerText = originalText;
+        }, 2500);
+      });
+    }
+
+    function toggleLegal(id, event) {
+      if (event) event.preventDefault();
+      var sections = document.querySelectorAll('.legal');
+      sections.forEach(function(sec) {
+        if (sec.id === id) {
+          sec.classList.toggle('open');
+        } else {
+          sec.classList.remove('open');
+        }
+      });
+    }
+  </script>
 </body>
 </html>
